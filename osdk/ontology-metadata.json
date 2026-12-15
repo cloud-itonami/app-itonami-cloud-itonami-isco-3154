@@ -1,0 +1,2523 @@
+{
+  "actionTypes": {
+    "approve-governor-policy": {
+      "apiName": "approve-governor-policy",
+      "description": "Activates a new version of the ATC Support Governor policy, updating scope exclusions and enforcement rules.",
+      "displayName": "Approve Governor Policy",
+      "operations": [
+        {
+          "objectTypeApiName": "AtcSupportGovernorPolicy",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcementLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EnforcementLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyId",
+          "required": true,
+          "typeClasses": []
+        },
+        "policyVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "scopeExclusions": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScopeExclusions",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.approve-governor-policy",
+      "status": "ACTIVE"
+    },
+    "flag-equipment-anomaly": {
+      "apiName": "flag-equipment-anomaly",
+      "description": "Raises an administrative anomaly flag on equipment. The governor validates that the flag does not reference real-time operational data.",
+      "displayName": "Flag Equipment Anomaly",
+      "operations": [
+        {
+          "objectTypeApiName": "EquipmentAnomalyFlag",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "anomalyFlagId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnomalyFlagId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "description": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Description",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "equipmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EquipmentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "facilityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FacilityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.flag-equipment-anomaly",
+      "status": "ACTIVE"
+    },
+    "issue-maintenance-order": {
+      "apiName": "issue-maintenance-order",
+      "description": "Creates a facility maintenance work order linked to an equipment anomaly flag. Requires governor approval before assignment.",
+      "displayName": "Issue Maintenance Order",
+      "operations": [
+        {
+          "objectTypeApiName": "FacilityMaintenanceOrder",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "anomalyFlagId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnomalyFlagId",
+          "required": false,
+          "typeClasses": []
+        },
+        "assignedTechnicianId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AssignedTechnicianId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationHours": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationHours",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "facilityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FacilityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governorApprovalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernorApprovalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "maintenanceOrderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaintenanceOrderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "scheduledDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-maintenance-order",
+      "status": "ACTIVE"
+    },
+    "record-training-completion": {
+      "apiName": "record-training-completion",
+      "description": "Logs a training completion event with assessment score and certification status. Triggers an audit ledger entry for traceability.",
+      "displayName": "Record Training Completion",
+      "operations": [
+        {
+          "objectTypeApiName": "ControllerTrainingRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "assessmentScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AssessmentScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "completionDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletionDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "courseCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CourseCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "expiryDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiryDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "handoverId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HandoverId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isCertified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCertified",
+          "required": false,
+          "typeClasses": []
+        },
+        "personnelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonnelId",
+          "required": true,
+          "typeClasses": []
+        },
+        "trainingRecordId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrainingRecordId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-training-completion",
+      "status": "ACTIVE"
+    },
+    "seal-audit-entry": {
+      "apiName": "seal-audit-entry",
+      "description": "Marks an audit ledger entry as immutable, preventing any further modification and ensuring the integrity of the governance trail.",
+      "displayName": "Seal Audit Entry",
+      "operations": [
+        {
+          "objectTypeApiName": "AuditLedgerEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActionType",
+          "required": true,
+          "typeClasses": []
+        },
+        "actorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governorDecision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernorDecision",
+          "required": false,
+          "typeClasses": []
+        },
+        "isImmutable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsImmutable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ledgerEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LedgerEntryId",
+          "required": true,
+          "typeClasses": []
+        },
+        "maintenanceOrderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaintenanceOrderId",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetObjectType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetObjectType",
+          "required": true,
+          "typeClasses": []
+        },
+        "timestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "Timestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "trainingRecordId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrainingRecordId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.seal-audit-entry",
+      "status": "ACTIVE"
+    },
+    "submit-shift-handover": {
+      "apiName": "submit-shift-handover",
+      "description": "Creates a new shift handover record and routes it to the ATC Support Governor for approval. The governor verifies that no safety-critical operational content is included.",
+      "displayName": "Submit Shift Handover",
+      "operations": [
+        {
+          "objectTypeApiName": "ShiftHandoverRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "handoverId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HandoverId",
+          "required": true,
+          "typeClasses": []
+        },
+        "handoverTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "HandoverTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "incomingOfficerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IncomingOfficerId",
+          "required": true,
+          "typeClasses": []
+        },
+        "isGovernorApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsGovernorApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalNotes": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationalNotes",
+          "required": false,
+          "typeClasses": []
+        },
+        "outgoingOfficerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutgoingOfficerId",
+          "required": true,
+          "typeClasses": []
+        },
+        "pendingItemsCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PendingItemsCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-shift-handover",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isco-3154 under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AtcSupportGovernorPolicy": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "auditEntries",
+          "cardinality": "MANY",
+          "displayName": "auditEntries",
+          "linkTypeRid": "ri.AtcSupportGovernorPolicy.governor-policy-to-audit-entry.AuditLedgerEntry",
+          "objectTypeApiName": "AuditLedgerEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AtcSupportGovernorPolicy",
+        "datasources": [],
+        "description": "Policy record defining the scope boundaries and governance rules enforced by the ATC Support Governor to prevent safety-critical operations.",
+        "displayName": "ATC Support Governor Policy",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "policyId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AtcSupportGovernorPolicy.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AtcSupportGovernorPolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcementLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EnforcementLevel",
+            "rid": "ri.AtcSupportGovernorPolicy.enforcementLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AtcSupportGovernorPolicy.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AtcSupportGovernorPolicy.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.AtcSupportGovernorPolicy.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdated",
+            "rid": "ri.AtcSupportGovernorPolicy.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyId",
+            "rid": "ri.AtcSupportGovernorPolicy.policyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyVersion",
+            "rid": "ri.AtcSupportGovernorPolicy.policyVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scopeExclusions": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScopeExclusions",
+            "rid": "ri.AtcSupportGovernorPolicy.scopeExclusions",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AtcSupportGovernorPolicy.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AtcSupportGovernorPolicy.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AtcSupportGovernorPolicy",
+        "status": "ACTIVE",
+        "titleProperty": "policyId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "AuditLedgerEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "governorPolicies",
+          "cardinality": "ONE",
+          "displayName": "governorPolicies",
+          "foreignKeyPropertyApiName": "policyId",
+          "linkTypeRid": "ri.AtcSupportGovernorPolicy.governor-policy-to-audit-entry.AuditLedgerEntry",
+          "objectTypeApiName": "AtcSupportGovernorPolicy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "trainingRecords",
+          "cardinality": "ONE",
+          "displayName": "trainingRecords",
+          "foreignKeyPropertyApiName": "trainingRecordId",
+          "linkTypeRid": "ri.ControllerTrainingRecord.training-record-to-audit-entry.AuditLedgerEntry",
+          "objectTypeApiName": "ControllerTrainingRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "maintenanceOrders",
+          "cardinality": "ONE",
+          "displayName": "maintenanceOrders",
+          "foreignKeyPropertyApiName": "maintenanceOrderId",
+          "linkTypeRid": "ri.FacilityMaintenanceOrder.maintenance-order-to-audit-entry.AuditLedgerEntry",
+          "objectTypeApiName": "FacilityMaintenanceOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AuditLedgerEntry",
+        "datasources": [],
+        "description": "Immutable audit record capturing every governor-gated action within the ATC administrative support domain.",
+        "displayName": "Audit Ledger Entry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "ledgerEntryId",
+        "properties": {
+          "actionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActionType",
+            "rid": "ri.AuditLedgerEntry.actionType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.AuditLedgerEntry.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AuditLedgerEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AuditLedgerEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AuditLedgerEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AuditLedgerEntry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governorDecision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernorDecision",
+            "rid": "ri.AuditLedgerEntry.governorDecision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isImmutable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsImmutable",
+            "rid": "ri.AuditLedgerEntry.isImmutable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ledgerEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LedgerEntryId",
+            "rid": "ri.AuditLedgerEntry.ledgerEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maintenanceOrderId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaintenanceOrderId",
+            "rid": "ri.AuditLedgerEntry.maintenanceOrderId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyId",
+            "rid": "ri.AuditLedgerEntry.policyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetObjectType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetObjectType",
+            "rid": "ri.AuditLedgerEntry.targetObjectType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "timestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "Timestamp",
+            "rid": "ri.AuditLedgerEntry.timestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trainingRecordId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrainingRecordId",
+            "rid": "ri.AuditLedgerEntry.trainingRecordId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AuditLedgerEntry.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AuditLedgerEntry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AuditLedgerEntry",
+        "status": "ACTIVE",
+        "titleProperty": "ledgerEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ControllerTrainingRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "handoverRecords",
+          "cardinality": "ONE",
+          "displayName": "handoverRecords",
+          "foreignKeyPropertyApiName": "handoverId",
+          "linkTypeRid": "ri.ShiftHandoverRecord.shift-handover-to-training-record.ControllerTrainingRecord",
+          "objectTypeApiName": "ShiftHandoverRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditEntries",
+          "cardinality": "MANY",
+          "displayName": "auditEntries",
+          "linkTypeRid": "ri.ControllerTrainingRecord.training-record-to-audit-entry.AuditLedgerEntry",
+          "objectTypeApiName": "AuditLedgerEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ControllerTrainingRecord",
+        "datasources": [],
+        "description": "Administrative record of training completion, certification status, and competency assessments for ATC support personnel.",
+        "displayName": "Controller Training Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "trainingRecordId",
+        "properties": {
+          "assessmentScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AssessmentScore",
+            "rid": "ri.ControllerTrainingRecord.assessmentScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletionDate",
+            "rid": "ri.ControllerTrainingRecord.completionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "courseCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CourseCode",
+            "rid": "ri.ControllerTrainingRecord.courseCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ControllerTrainingRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ControllerTrainingRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ControllerTrainingRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expiryDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiryDate",
+            "rid": "ri.ControllerTrainingRecord.expiryDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ControllerTrainingRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "handoverId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HandoverId",
+            "rid": "ri.ControllerTrainingRecord.handoverId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCertified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCertified",
+            "rid": "ri.ControllerTrainingRecord.isCertified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personnelId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonnelId",
+            "rid": "ri.ControllerTrainingRecord.personnelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trainingRecordId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrainingRecordId",
+            "rid": "ri.ControllerTrainingRecord.trainingRecordId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ControllerTrainingRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ControllerTrainingRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ControllerTrainingRecord",
+        "status": "ACTIVE",
+        "titleProperty": "trainingRecordId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "EquipmentAnomalyFlag": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "maintenanceOrders",
+          "cardinality": "MANY",
+          "displayName": "maintenanceOrders",
+          "linkTypeRid": "ri.EquipmentAnomalyFlag.equipment-anomaly-to-maintenance-order.FacilityMaintenanceOrder",
+          "objectTypeApiName": "FacilityMaintenanceOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "EquipmentAnomalyFlag",
+        "datasources": [],
+        "description": "Administrative flag raised when equipment anomalies are detected in ATC support infrastructure, routed for maintenance without operational impact.",
+        "displayName": "Equipment Anomaly Flag",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "anomalyFlagId",
+        "properties": {
+          "anomalyFlagId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnomalyFlagId",
+            "rid": "ri.EquipmentAnomalyFlag.anomalyFlagId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.EquipmentAnomalyFlag.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "description": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Description",
+            "rid": "ri.EquipmentAnomalyFlag.description",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.EquipmentAnomalyFlag.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "equipmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EquipmentId",
+            "rid": "ri.EquipmentAnomalyFlag.equipmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.EquipmentAnomalyFlag.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "facilityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FacilityId",
+            "rid": "ri.EquipmentAnomalyFlag.facilityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.EquipmentAnomalyFlag.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.EquipmentAnomalyFlag.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportedTimestamp",
+            "rid": "ri.EquipmentAnomalyFlag.reportedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.EquipmentAnomalyFlag.severityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.EquipmentAnomalyFlag.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.EquipmentAnomalyFlag.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.EquipmentAnomalyFlag",
+        "status": "ACTIVE",
+        "titleProperty": "anomalyFlagId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FacilityMaintenanceOrder": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "anomalyFlags",
+          "cardinality": "ONE",
+          "displayName": "anomalyFlags",
+          "foreignKeyPropertyApiName": "anomalyFlagId",
+          "linkTypeRid": "ri.EquipmentAnomalyFlag.equipment-anomaly-to-maintenance-order.FacilityMaintenanceOrder",
+          "objectTypeApiName": "EquipmentAnomalyFlag",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditEntries",
+          "cardinality": "MANY",
+          "displayName": "auditEntries",
+          "linkTypeRid": "ri.FacilityMaintenanceOrder.maintenance-order-to-audit-entry.AuditLedgerEntry",
+          "objectTypeApiName": "AuditLedgerEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FacilityMaintenanceOrder",
+        "datasources": [],
+        "description": "Administrative work order for facility maintenance coordination, tracking equipment servicing and infrastructure upkeep.",
+        "displayName": "Facility Maintenance Order",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "maintenanceOrderId",
+        "properties": {
+          "anomalyFlagId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnomalyFlagId",
+            "rid": "ri.FacilityMaintenanceOrder.anomalyFlagId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "assignedTechnicianId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AssignedTechnicianId",
+            "rid": "ri.FacilityMaintenanceOrder.assignedTechnicianId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FacilityMaintenanceOrder.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FacilityMaintenanceOrder.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedDurationHours": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedDurationHours",
+            "rid": "ri.FacilityMaintenanceOrder.estimatedDurationHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FacilityMaintenanceOrder.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "facilityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FacilityId",
+            "rid": "ri.FacilityMaintenanceOrder.facilityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FacilityMaintenanceOrder.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governorApprovalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernorApprovalStatus",
+            "rid": "ri.FacilityMaintenanceOrder.governorApprovalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompleted",
+            "rid": "ri.FacilityMaintenanceOrder.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maintenanceOrderId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaintenanceOrderId",
+            "rid": "ri.FacilityMaintenanceOrder.maintenanceOrderId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledDate",
+            "rid": "ri.FacilityMaintenanceOrder.scheduledDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FacilityMaintenanceOrder.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FacilityMaintenanceOrder.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FacilityMaintenanceOrder",
+        "status": "ACTIVE",
+        "titleProperty": "maintenanceOrderId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ShiftHandoverRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "trainingRecords",
+          "cardinality": "MANY",
+          "displayName": "trainingRecords",
+          "linkTypeRid": "ri.ShiftHandoverRecord.shift-handover-to-training-record.ControllerTrainingRecord",
+          "objectTypeApiName": "ControllerTrainingRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ShiftHandoverRecord",
+        "datasources": [],
+        "description": "Administrative documentation of shift transitions between ATC support personnel, capturing operational notes and pending items without touching real-time control.",
+        "displayName": "Shift Handover Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "handoverId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ShiftHandoverRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ShiftHandoverRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ShiftHandoverRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ShiftHandoverRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "handoverId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HandoverId",
+            "rid": "ri.ShiftHandoverRecord.handoverId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "handoverTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "HandoverTimestamp",
+            "rid": "ri.ShiftHandoverRecord.handoverTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "incomingOfficerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IncomingOfficerId",
+            "rid": "ri.ShiftHandoverRecord.incomingOfficerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isGovernorApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsGovernorApproved",
+            "rid": "ri.ShiftHandoverRecord.isGovernorApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalNotes": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationalNotes",
+            "rid": "ri.ShiftHandoverRecord.operationalNotes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outgoingOfficerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutgoingOfficerId",
+            "rid": "ri.ShiftHandoverRecord.outgoingOfficerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pendingItemsCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PendingItemsCount",
+            "rid": "ri.ShiftHandoverRecord.pendingItemsCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ShiftHandoverRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ShiftHandoverRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ShiftHandoverRecord",
+        "status": "ACTIVE",
+        "titleProperty": "handoverId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIsco3154",
+    "description": "Governor-gated ontology for back-office ATC administrative workflows including shift handover, training records, equipment anomaly flagging, and facility maintenance coordination under ISCO-08 3154.",
+    "displayName": "Air Traffic Control Administrative Support Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-315-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
