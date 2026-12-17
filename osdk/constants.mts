@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3154" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-315-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.atcadministrativesupport" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3154" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3154" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Air Traffic Control Administrative Support Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for back-office ATC administrative workflows including shift handover, training records, equipment anomaly flagging, and facility maintenance coordination under ISCO-08 3154." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/atc-administrative-support-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3154 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3154: cloud-itonami-isco-3154" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3154ToRepositoryAnchor",
+    "fromObject": "Isco3154SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3154ToCanonicalParent",
+    "fromObject": "Isco3154SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 6 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3154-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ShiftHandoverRecord": "handoverId",
-  "ControllerTrainingRecord": "trainingRecordId",
-  "EquipmentAnomalyFlag": "anomalyFlagId",
-  "FacilityMaintenanceOrder": "maintenanceOrderId",
-  "AtcSupportGovernorPolicy": "policyId",
-  "AuditLedgerEntry": "ledgerEntryId"
+  "Isco3154SchemeEntry": "schemeEntryId",
+  "Isco3154ConceptNode": "conceptNodeId",
+  "Isco3154CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3154Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-shift-handover": {
-    "objectType": "ShiftHandoverRecord",
-    "primaryKey": "handoverId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3154SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-training-completion": {
-    "objectType": "ControllerTrainingRecord",
-    "primaryKey": "trainingRecordId"
+  "register-concept-node": {
+    "objectType": "Isco3154ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-equipment-anomaly": {
-    "objectType": "EquipmentAnomalyFlag",
-    "primaryKey": "anomalyFlagId"
-  },
-  "issue-maintenance-order": {
-    "objectType": "FacilityMaintenanceOrder",
-    "primaryKey": "maintenanceOrderId"
-  },
-  "approve-governor-policy": {
-    "objectType": "AtcSupportGovernorPolicy",
-    "primaryKey": "policyId"
-  },
-  "seal-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3154CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

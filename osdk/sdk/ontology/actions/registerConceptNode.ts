@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace issueMaintenanceOrder {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anomalyFlagId: {
-      displayName: 'AnomalyFlagId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    assignedTechnicianId: {
-      displayName: 'AssignedTechnicianId';
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,20 +47,8 @@ export namespace issueMaintenanceOrder {
       nullable: false;
       type: 'boolean';
     };
-    estimatedDurationHours: {
-      displayName: 'EstimatedDurationHours';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    facilityId: {
-      displayName: 'FacilityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,29 +59,35 @@ export namespace issueMaintenanceOrder {
       nullable: false;
       type: 'string';
     };
-    governorApprovalStatus: {
-      displayName: 'GovernorApprovalStatus';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    maintenanceOrderId: {
-      displayName: 'MaintenanceOrderId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    scheduledDate: {
-      displayName: 'ScheduledDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +104,34 @@ export namespace issueMaintenanceOrder {
   };
 
   /**
-   * Creates a facility maintenance work order linked to an equipment anomaly flag. Requires governor approval before assignment.
+   * Deterministically register a ISCO-3154 concept node from the official codebook.
    */
   export interface Params {
-    readonly anomalyFlagId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly assignedTechnicianId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedDurationHours?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly facilityId: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorApprovalStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly maintenanceOrderId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace issueMaintenanceOrder {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a facility maintenance work order linked to an equipment anomaly flag. Requires governor approval before assignment.
+     * Deterministically register a ISCO-3154 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: issueMaintenanceOrder.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<issueMaintenanceOrder.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a facility maintenance work order linked to an equipment anomaly flag. Requires governor approval before assignment.
+ * Deterministically register a ISCO-3154 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [anomalyFlagId]
- * @param {ActionParam.PrimitiveType<"string">} assignedTechnicianId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} [estimatedDurationHours]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorApprovalStatus]
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"string">} maintenanceOrderId
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDate
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface issueMaintenanceOrder extends ActionDefinition<issueMaintenanceOrder.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'issueMaintenanceOrder';
-    description: 'Creates a facility maintenance work order linked to an equipment anomaly flag. Requires governor approval before assignment.';
-    displayName: 'Issue Maintenance Order';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-3154 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      FacilityMaintenanceOrder: {
+      Isco3154ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: issueMaintenanceOrder.ParamsDefinition;
-    rid: 'ri.action.issue-maintenance-order';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'issue-maintenance-order';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: issueMaintenanceOrder.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'issueMaintenanceOrder';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'issue-maintenance-order';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const issueMaintenanceOrder: issueMaintenanceOrder = {
-  apiName: 'issueMaintenanceOrder',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'issue-maintenance-order',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

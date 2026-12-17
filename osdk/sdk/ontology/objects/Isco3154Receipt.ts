@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ControllerTrainingRecord } from './ControllerTrainingRecord.js';
+import type { Isco3154SchemeEntry } from './Isco3154SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShiftHandoverRecord {
+export namespace Isco3154Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handoverId'
-    | 'handoverTimestamp'
-    | 'incomingOfficerId'
-    | 'isGovernorApproved'
-    | 'operationalNotes'
-    | 'outgoingOfficerId'
-    | 'pendingItemsCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly trainingRecords: ControllerTrainingRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3154SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace ShiftHandoverRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HandoverId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly handoverId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandoverTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly handoverTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IncomingOfficerId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly incomingOfficerId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsGovernorApproved'
+     *   display name: 'RootCid'
      */
-    readonly isGovernorApproved: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalNotes'
+     *   display name: 'SchemeEntryId'
      */
-    readonly operationalNotes: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutgoingOfficerId'
+     *   display name: 'StorageBackend'
      */
-    readonly outgoingOfficerId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PendingItemsCount'
-     */
-    readonly pendingItemsCount: $PropType['integer'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ShiftHandoverRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShiftHandoverRecord, ShiftHandoverRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3154Receipt, Isco3154Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShiftHandoverRecord.Props = keyof ShiftHandoverRecord.Props,
-  > = $Osdk.Instance<ShiftHandoverRecord, OPTIONS, K>;
+    K extends keyof Isco3154Receipt.Props = keyof Isco3154Receipt.Props,
+  > = $Osdk.Instance<Isco3154Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShiftHandoverRecord.Props = keyof ShiftHandoverRecord.Props,
+    K extends keyof Isco3154Receipt.Props = keyof Isco3154Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShiftHandoverRecord extends $ObjectTypeDefinition {
+export interface Isco3154Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShiftHandoverRecord';
-  primaryKeyApiName: 'handoverId';
+  apiName: 'Isco3154Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShiftHandoverRecord.ObjectSet;
-    props: ShiftHandoverRecord.Props;
-    linksType: ShiftHandoverRecord.Links;
-    strictProps: ShiftHandoverRecord.StrictProps;
-    requiredProps: 'handoverId';
-    apiName: 'ShiftHandoverRecord';
-    description: 'Administrative documentation of shift transitions between ATC support personnel, capturing operational notes and pending items without touching real-time control.';
-    displayName: 'Shift Handover Record';
+    objectSet: Isco3154Receipt.ObjectSet;
+    props: Isco3154Receipt.Props;
+    linksType: Isco3154Receipt.Links;
+    strictProps: Isco3154Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3154Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3154.';
+    displayName: 'ISCO-3154 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ShiftHandoverRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trainingRecords: $ObjectMetadata.Link<ControllerTrainingRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3154SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'handoverId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface ShiftHandoverRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoverId'
+       *   display name: 'OntologyVerificationState'
        */
-      handoverId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandoverTimestamp'
+       *   display name: 'ReceiptId'
        */
-      handoverTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IncomingOfficerId'
+       *   display name: 'RepositoryAnchorId'
        */
-      incomingOfficerId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsGovernorApproved'
+       *   display name: 'RootCid'
        */
-      isGovernorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalNotes'
+       *   display name: 'SchemeEntryId'
        */
-      operationalNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutgoingOfficerId'
+       *   display name: 'StorageBackend'
        */
-      outgoingOfficerId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PendingItemsCount'
-       */
-      pendingItemsCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ShiftHandoverRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ShiftHandoverRecord';
+    rid: 'ri.Isco3154Receipt';
     status: 'ACTIVE';
-    titleProperty: 'handoverId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShiftHandoverRecord = {
+export const Isco3154Receipt = {
   type: 'object',
-  apiName: 'ShiftHandoverRecord',
+  apiName: 'Isco3154Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'handoverId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShiftHandoverRecord',
+    rid: 'ri.Isco3154Receipt',
   },
-} satisfies ShiftHandoverRecord & { internalDoNotUseMetadata: { rid: string } } as ShiftHandoverRecord;
+} satisfies Isco3154Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3154Receipt;

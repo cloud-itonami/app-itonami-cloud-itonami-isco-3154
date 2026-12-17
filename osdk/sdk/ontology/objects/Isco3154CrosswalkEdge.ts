@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShiftHandoverRecord } from './ShiftHandoverRecord.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco3154ConceptNode } from './Isco3154ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ControllerTrainingRecord {
+export namespace Isco3154CrosswalkEdge {
   export type PropertyKeys =
-    | 'assessmentScore'
-    | 'completionDate'
-    | 'courseCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiryDate'
     | 'governanceStatus'
-    | 'handoverId'
-    | 'isCertified'
-    | 'personnelId'
-    | 'trainingRecordId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly handoverRecords: $SingleLinkAccessor<ShiftHandoverRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3154ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletionDate'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completionDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CourseCode'
-     */
-    readonly courseCode: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,39 +76,39 @@ export namespace ControllerTrainingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandoverId'
+     *   display name: 'MappingRelation'
      */
-    readonly handoverId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCertified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCertified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PersonnelId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly personnelId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrainingRecordId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly trainingRecordId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace ControllerTrainingRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ControllerTrainingRecord, ControllerTrainingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3154CrosswalkEdge, Isco3154CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ControllerTrainingRecord.Props = keyof ControllerTrainingRecord.Props,
-  > = $Osdk.Instance<ControllerTrainingRecord, OPTIONS, K>;
+    K extends keyof Isco3154CrosswalkEdge.Props = keyof Isco3154CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3154CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ControllerTrainingRecord.Props = keyof ControllerTrainingRecord.Props,
+    K extends keyof Isco3154CrosswalkEdge.Props = keyof Isco3154CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ControllerTrainingRecord extends $ObjectTypeDefinition {
+export interface Isco3154CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ControllerTrainingRecord';
-  primaryKeyApiName: 'trainingRecordId';
+  apiName: 'Isco3154CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ControllerTrainingRecord.ObjectSet;
-    props: ControllerTrainingRecord.Props;
-    linksType: ControllerTrainingRecord.Links;
-    strictProps: ControllerTrainingRecord.StrictProps;
-    requiredProps: 'trainingRecordId';
-    apiName: 'ControllerTrainingRecord';
-    description: 'Administrative record of training completion, certification status, and competency assessments for ATC support personnel.';
-    displayName: 'Controller Training Record';
+    objectSet: Isco3154CrosswalkEdge.ObjectSet;
+    props: Isco3154CrosswalkEdge.Props;
+    linksType: Isco3154CrosswalkEdge.Links;
+    strictProps: Isco3154CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3154CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3154 concepts to external registries.';
+    displayName: 'ISCO-3154 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +160,42 @@ export interface ControllerTrainingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      handoverRecords: $ObjectMetadata.Link<ShiftHandoverRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3154ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'trainingRecordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentScore'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletionDate'
+       *   display name: 'ConceptNodeId'
        */
-      completionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CourseCode'
-       */
-      courseCode: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +211,39 @@ export interface ControllerTrainingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandoverId'
+       *   display name: 'MappingRelation'
        */
-      handoverId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCertified'
+       *   display name: 'OntologyVerificationState'
        */
-      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PersonnelId'
+       *   display name: 'RepositoryAnchorId'
        */
-      personnelId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrainingRecordId'
+       *   display name: 'TargetConceptCode'
        */
-      trainingRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface ControllerTrainingRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ControllerTrainingRecord';
+    rid: 'ri.Isco3154CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'trainingRecordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ControllerTrainingRecord = {
+export const Isco3154CrosswalkEdge = {
   type: 'object',
-  apiName: 'ControllerTrainingRecord',
+  apiName: 'Isco3154CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'trainingRecordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ControllerTrainingRecord',
+    rid: 'ri.Isco3154CrosswalkEdge',
   },
-} satisfies ControllerTrainingRecord & { internalDoNotUseMetadata: { rid: string } } as ControllerTrainingRecord;
+} satisfies Isco3154CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3154CrosswalkEdge;
